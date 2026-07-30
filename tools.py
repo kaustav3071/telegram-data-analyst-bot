@@ -78,6 +78,13 @@ def analyze_dataset(question):
 
     df = load_dataset(file)
 
+    summary = {
+        "columns": list(df.columns),
+        "rows": int(len(df)),
+        "dtypes": {column: str(dtype) for column, dtype in df.dtypes.items()},
+        "preview": df.head(5).to_dict(orient="records"),
+    }
+
     question_lower = question.lower()
 
     if "average" in question_lower:
@@ -119,10 +126,7 @@ def analyze_dataset(question):
             "rows": column_count(df)
         }
 
-    return {
-        "columns": list(df.columns),
-        "rows": len(df)
-    }
+    return summary
 
 def download(url):
 

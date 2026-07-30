@@ -14,4 +14,4 @@ def log_event(event_type, data):
             "timestamp": datetime.utcnow().isoformat(),
             "type": event_type,
             "data": data
-        }) + "\n")
+        }, ensure_ascii=False) + "\n")
